@@ -1,6 +1,6 @@
   * [Home](https://github.com/shankj3/ocelot/wiki/Home)
   * [Client](https://github.com/shankj3/ocelot/wiki/client)
-    * [Installation](https://github.com/shankj3/ocelot/wiki/client_install)
+    * [Installation](https://github.com/shankj3/ocelot/wiki/client##Installation)
     * [VCS & Configuration](https://github.com/shankj3/ocelot/wiki/client_vcs)
     * [Tracking](https://github.com/shankj3/ocelot/wiki/client_tracking)
     * [Git Detection](https://github.com/shankj3/ocelot/wiki/client_git)
