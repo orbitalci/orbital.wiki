@@ -8,7 +8,7 @@ The `werker` node cannot currently be deployed into kubernetes. It is recommende
 
 The werker can be run three different ways 
 
-## docker
+### docker
 This implementation of the werker will spawn docker containers for its builds, and destroys them upon build completion. It is the most efficient to run as a systemd service. 
 
 The service file could look as follows: 
@@ -39,7 +39,7 @@ LOG_LEVEL="debug"
 PATH_PREFIX=""
 ```
 
-## exec 
+### exec 
 
 This implementation will shell out commands to the host machine. Use this when you can't build in a docker container *cough ios*. It will not be as clean as the entire environment will not be destroyed upon completion of the build. 
 
@@ -112,7 +112,7 @@ Example plist:
 ```
 
 
-## ssh
+### ssh
 
 the SSH implementation will execute the build commands on a remote host. 
 
