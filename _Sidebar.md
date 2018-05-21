@@ -9,3 +9,5 @@
     * [Notifications](https://github.com/shankj3/ocelot/wiki/client_notifications)
     * [Status](https://github.com/shankj3/ocelot/wiki/client_status)
     * [Summary](https://github.com/shankj3/ocelot/wiki/client_summary)
+  * [Components](https://github.com/shankj3/ocelot/wiki/components)
+    * [Werker](https://github.com/shankj3/ocelot/wiki/components_werker)
