@@ -45,7 +45,7 @@ stages:
         - kubectl rollout status deploy/mydeployment
 ``` 
 
-### `ocelot.yml` top level fields
+### Top level fields
 |  key  | significance | required |
 |--- |--- |--- |
 | `image` | Image to run the build on. Can be a custom built image in a private repo or one on dockerhub.  |  If machineTag not present  |
@@ -56,7 +56,7 @@ stages:
 | `env` |  List of environment variables that will be injected into the container on startup. The environment variables from this list will be available for all stages in the build.  |  No  |
 | `stages` | List of stages that comprise the build and deployment. There must be on `build` stage, which is connected to the `buildTool` flag  | Yes  |
 
-### `ocelot.yml` stage object fields  
+### Stage fields  
 
 |  key  | significance | required |
 |--- |--- |--- |
@@ -66,7 +66,7 @@ stages:
 | `trigger`| Block that defines the conditions in which a stage will be run. Currently, a list of branches can be passed, and the stage will only execute if the build branch is in this list.| No |
 
 
-### `ocelot.yml` slack notify object fields
+### Slack notify fields
 |  key  | significance | required |
 |--- |--- |--- |
 | `identifier` |  The identifier you assigned to the notify cred when it was uploaded via `ocelot creds notify add` | Yes  |
