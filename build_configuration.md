@@ -38,7 +38,7 @@ stages:
    - name: deploy
      trigger:
        branches:
-         - master
+         - rc_v.*
      script: 
         - echo "on branch master, deploying..."
         - kubectl set image deploy/mydeployment mydeployment=docker.metaverse.l11.com/mydeployment:latest
@@ -52,7 +52,7 @@ stages:
 | `machineTag` | **For builds that can't run in docker containers!** What type of werker node this build can run on, ie *ios*  see [here](machinetagging.md)|  If image not present  |
 | `buildTool` | Flag that drives integration. If buildTool is maven, then a `settings.xml` will be generated with repository credentials  |  Yes |
 | `notify` | Configuration for notifying on the status of builds  |  No |
-| `branches` |  A list of branches to build. If the branch pushed does not match a value in this list, it wil not be built.  | Yes  |
+| `branches` |  A list of branches to build. If the branch pushed does not match a value in this list, it wil not be built. *Regex supported* | Yes  |
 | `env` |  List of environment variables that will be injected into the container on startup. The environment variables from this list will be available for all stages in the build.  |  No  |
 | `stages` | List of stages that comprise the build and deployment. There must be on `build` stage, which is connected to the `buildTool` flag  | Yes  |
 
@@ -63,7 +63,7 @@ stages:
 | `name` |  Name of stage. Stages will be returned when running various `ocelot` commands for more detail on running builds.  |  Yes  |
 | `script` |  List of commands to run that comprise that stage. If these commands return an exit code other than zero, it is recorded as failed. | Yes  |
 | `env` |  List of environment variables to inject for current stage. |  No  | 
-| `trigger`| Block that defines the conditions in which a stage will be run. Currently, a list of branches can be passed, and the stage will only execute if the build branch is in this list.| No |
+| `trigger`| Block that defines the conditions in which a stage will be run. Currently, a list of branches can be passed, and the stage will only execute if the build branch is in this list (*Regex supported*).| No |
 
 
 ### Slack notify fields
