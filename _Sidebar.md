@@ -11,3 +11,4 @@
     * [Summary](https://github.com/shankj3/ocelot/wiki/client#build-summary)
   * [Components](https://github.com/shankj3/ocelot/wiki/components)
     * [Werker](https://github.com/shankj3/ocelot/wiki/components#werker)
+  * [Build Configuration](https://github.com/shankj3/ocelot/wiki/build_configuration)
