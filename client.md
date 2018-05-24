@@ -70,6 +70,54 @@ vcs:
 Run `ocelot creds vcs add -credfile-loc /path/to/yaml` 
 You can also run `ocelot creds vcs add` from the command line and it will prompt you for these values. 
 
+## Creating an `ocelot.yml` file 
+You can use the ocelot client to generate a skeleton `ocelot.yml` file by calling `ocelot init` in the terminal. Then you can just fill in the fields, (likely) add a few more stages, then commit it to your repository.  
+
+If there is already an ocelot.yml in your current working directory, the client will error out. If you add the flag `--notify` to the `init` command, a notify section will also be added to the file so you can add the necessary slack fields and be on your merry way. If you add `--render-tag`, the `image` field will be swapped out for a `machineTag` field, signalling that this is a non-docker build. 
+
+```bash
+$ ocelot init
+Successfully rendered an ocelot.yml file in the current directory
+/Users/<user>/go/src/github.com/shankj3/ocelot.yml
+
+$ cat ocelot.yml
+image:
+buildTool:
+branches:
+  - master
+env: []
+stages:
+  - name: ""
+    trigger:
+      branches: []
+    script: []
+    env: []
+```
+
+```bash
+$ ocelot init --notify --render-tag
+Successfully rendered an ocelot.yml file in the current directory
+/Users/jesseshank/go/src/github.com/shankj3/ocelot.yml
+$ cat ocelot.yml
+machineTag:
+buildTool:
+notify:
+  slack:
+    channel: ""
+    identifier: ""
+    on:
+      - "FAIL"
+branches:
+  - master
+env: []
+stages:
+  - name: ""
+    trigger:
+      branches: []
+    script: []
+    env: []
+```
+
 
 ## Tracking your repository
 
