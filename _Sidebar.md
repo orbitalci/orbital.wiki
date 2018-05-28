@@ -20,4 +20,4 @@
     * [Stages](https://github.com/shankj3/ocelot/wiki/build_configuration#stage-fields)
     * [Notify](https://github.com/shankj3/ocelot/wiki/build_configuration#slack-notify-fields)
     * [iOS/Baremetal](https://github.com/shankj3/ocelot/wiki/build_configuration#non-docker-builds)
-    
+    * [iOS/machineTag](https://github.com/shankj3/ocelot/wiki/machinetagging)
