@@ -185,7 +185,7 @@ repo: mytestocy
 Credentials are stored securely using Vault. 
 
 ### Notify Credentials
-**Notify cred upload is for ocelot cli > 0.3.0**
+**Notify cred upload is for ocelot cli > 0.3.0**  
 To set up a new slack webhook, first create an [incoming webhook integration](https://my.slack.com/services/new/incoming-webhook/). 
 
 You can then add the credential to ocelot: 
