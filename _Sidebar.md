@@ -12,3 +12,8 @@
   * [Components](https://github.com/shankj3/ocelot/wiki/components)
     * [Werker](https://github.com/shankj3/ocelot/wiki/components#werker)
   * [Build Configuration](https://github.com/shankj3/ocelot/wiki/build_configuration)
+    * [Top Level](https://github.com/shankj3/ocelot/wiki/build_configuration#top-level-fields)
+    * [Stages](https://github.com/shankj3/ocelot/wiki/build_configuration#stage-fields)
+    * [Notify](https://github.com/shankj3/ocelot/wiki/build_configuration#slack-notify-fields)
+    * [Non-docker/ios](https://github.com/shankj3/ocelot/wiki/build_configuration#non-docker-builds)
+    
