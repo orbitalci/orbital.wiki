@@ -74,6 +74,22 @@ stages:
 | `on`| What statuses to send notification on, must be PASS or FAIL or both | Yes |
 
 
+Notifications are configured using the `notify` block in the `ocelot.yml` file. Currently only slack notifications are supported.
+
+```yaml
+image: alpine:latest
+buildTool: go
+notify:
+  slack:
+    channel: "#building"
+    identifier: "ocelot-base"
+    on:
+      - "PASS"
+      - "FAIL"
+``` 
+
+In the case above, the slack webhook url uploaded with the identifier `ocelot-base` will be used to notify the channel `building` when the build either passes or fails. So no matter what, your slack will light up.
+
 ## Non-docker builds 
 
 Some builds can't run in a docker container, because some giant corporations are a controlling bunch and don't want to make your life easier and less stateful. 
