@@ -184,6 +184,7 @@ repo: mytestocy
 
 
 ## Notify Credentials
+**Notify cred upload is for ocelot cli > 0.3.0**
 To set up a new slack webhook, first create an [incoming webhook integration](https://my.slack.com/services/new/incoming-webhook/). 
 
 You can then add the credential to ocelot: 
@@ -268,34 +269,6 @@ BUILD | [INFO] -----------------------------------------------------------------
 CLEANUP | Performing build cleanup...
 15:14:16 jesseshank jessishank /Users/jesseshank/code/test_ocelot master
 ```
-
-## Notifications
-
-**Notify cred upload is for ocelot cli > 0.3.0**
-
-Notifications are configured using the `notify` block in the `ocelot.yml` file. Currently only slack notifications are supported. You can see useage in the [useage doc](useage.md).
-
-```yaml
-image: alpine:latest
-buildTool: go
-notify:
-  slack:
-    channel: "@jessishank"
-    identifier: "ocelot-base"
-    on:
-      - "PASS"
-      - "FAIL"
-branches:
-  - ALL
-env:
-  - "OCELOT_PATH=src/github.com/shankj3/ocelot"
-stages:
-  - name: build
-    script:
-      - cd $GOPATH/$OCELOT_PATH
-      - scripts/build-release-server.sh
-
-``` 
 
 ## Build Status
 
