@@ -181,9 +181,10 @@ repo: mytestocy
 [moretestystuff] took 9 seconds to PASS
 ```
  
+## Credentials
+Credentials are stored securely using Vault. 
 
-
-## Notify Credentials
+### Notify Credentials
 **Notify cred upload is for ocelot cli > 0.3.0**
 To set up a new slack webhook, first create an [incoming webhook integration](https://my.slack.com/services/new/incoming-webhook/). 
 
@@ -208,11 +209,11 @@ notify:
       - "FAIL"
 ```
 
-## Repo Credentials 
+### Repo Credentials 
 
 For credentials relating to items within your build, such as docker, gradle, or maven, you can upload using the `ocelot creds repo add` command  
 
-## SSH Credentials
+### SSH Credentials
 
 You can upload an SSH private key to an account for use in the build. This is different than an SSH Key that is attached to a VCS Account for cloning. This would be for things like scp'ing files to vms, running remote commands as part of a deployment, etc. 
 
@@ -222,7 +223,7 @@ $ ocelot creds ssh add --identifier SECRET_SSH_KEY --acctname shankj3 --sshfile-
 
 the useage above, the ssh key will be accessible within the script as ~/.ssh/SECRET_SSH_KEY to use as an identity file.
 
-## Kubeconfig 
+### Kubeconfig 
 
 A kubeconfig can be added to ocelot for deployment as a part of the ocelot.yml file. If a kubeconfig is attached to an account, every build running under that account will have it accessible under the default filepath of `kubectl`: `~/.kube/config`
 ```bash
