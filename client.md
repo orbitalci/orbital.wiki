@@ -10,7 +10,7 @@ export ADMIN_HOST=10.1.72.229
 export ADMIN_PORT=31000
 ```
 
-**if you have version >0.4.31, then you can utilize nginx grpc and use a real url! **
+**if you have version >0.4.31, then you can utilize nginx grpc and use a real url!**
 ```
 export ADMIN_HOST=ocelot-admin-grpc.metaverse.l11.com
 export ADMIN_PORT=443
