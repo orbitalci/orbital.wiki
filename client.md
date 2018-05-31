@@ -10,6 +10,12 @@ export ADMIN_HOST=10.1.72.229
 export ADMIN_PORT=31000
 ```
 
+**if you have version >0.4.31, then you can utilize nginx grpc and use a real url! **
+```
+export ADMIN_HOST=ocelot-admin-grpc.metaverse.l11.com
+export ADMIN_PORT=443
+```
+
 If your operating system is windows, the output from the client will be colorless. If you are a mac/linux user and wish to disable the colorized output, you can set the environment variable `NO_COLOR`
 
 The ocelot client can be downloaded here: 
