@@ -353,4 +353,21 @@ Detected: jessishank/mytestocy
 +----------+-----------+--------------------------+---------------------+--------+--------+------------------------------------------+
 ```
 
+## Validate Configuration Locally
 
+If you want to make sure that your `ocelot.yml` configuration is good to go, you can use the `ocelot validate` command to interact with the ocelot validator that the poller/hookhandler/admin services use. The command takes a positional argument of the `ocelot.yml` file, and it must be the last in the command entered. 
+
+Like so: 
+```bash
+$ ocelot validate /home/mariannef/git/my-proj/ocelot.yml
+```
+The validator will tell you if your image is accessible and if the required fields in the yaml file are filled out. If you wish to check that your branch will build against the branch regex list set in your configuration, you can run with the `-branch` flag: 
+
+```bash
+$ ocelot validate -branch testing ocelot.yml
+ BuildTool is specified ✓
+ Connecting to docker to check for image validity...
+ maven:3.5.3 exists ✓
+ This branch would not build, the validation error was: branch testing not in the acceptable branches list: master, release\/.*
+```
+If you do not pass the positional argument of the file location of `ocelot.yml`, the client will attempt to detect one in your current working directory. 
