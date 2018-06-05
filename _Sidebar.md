@@ -13,6 +13,7 @@
     * [Notifications](https://github.com/shankj3/ocelot/wiki/client#notify-credentials)
     * [Status](https://github.com/shankj3/ocelot/wiki/client#build-status)
     * [Summary](https://github.com/shankj3/ocelot/wiki/client#build-summary)
+    * [Validate](https://github.com/shankj3/ocelot/wiki/client#validate-configuration-locally)
   * [Components](https://github.com/shankj3/ocelot/wiki/components)
     * [Werker](https://github.com/shankj3/ocelot/wiki/components#werker)
   * [Build Configuration](https://github.com/shankj3/ocelot/wiki/build_configuration)
