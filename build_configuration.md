@@ -130,3 +130,7 @@ stages:
 ``` 
 
 The repository with this `ocelot.yml` file will only run on a machine tagged with `ios`
+
+## Skipping builds 
+
+Some commits you may not want to trigger a build. If this is the case, include either `[skip ci]` or `[ci skip]` in your commit message. It will signal to ocelot that this push / commit is not worth building. 
