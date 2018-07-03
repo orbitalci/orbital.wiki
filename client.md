@@ -245,8 +245,17 @@ the useage above, the ssh key will be accessible within the script as ~/.ssh/SEC
 
 A kubeconfig can be added to ocelot for deployment as a part of the ocelot.yml file. If a kubeconfig is attached to an account, every build running under that account will have it accessible under the default filepath of `kubectl`: `~/.kube/config`
 ```bash
-ocelot creds k8s add -acct shankj3 -kubeconfig=/home/user/kubeconfig.yaml
+ocelot creds k8s add -acct shankj3 -kubeconfig=/home/user/kubeconfig.yaml -name cluster_name
 ```
+
+### Env
+
+For more generic secrets injection, you can add environment variables to your VCS account in ocelot. These variables will be available for all builds under the account, and therefore must be uniquely named. 
+
+```bash
+ocelot creds env add -acct level11consulting FLAVORTOWN='X72BXHsdjk723!>E>>' DEPLOY_KEY=ad8231AND
+```
+
 
 ## Logs
 To get logs in your terminal, run `ocelot logs -hash=<hash>`. The hash flag allows for partial matching.   
