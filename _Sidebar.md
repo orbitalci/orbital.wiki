@@ -9,6 +9,7 @@
       * [repo](https://github.com/shankj3/ocelot/wiki/client#repo-credentials)
       * [ssh](https://github.com/shankj3/ocelot/wiki/client#ssh-credentials)
       * [kubeconfig](https://github.com/shankj3/ocelot/wiki/client#kubeconfig)
+      * [env](https://github.com/shankj3/ocelot/wiki/client#env)
     * [Logs](https://github.com/shankj3/ocelot/wiki/client#logs)
     * [Notifications](https://github.com/shankj3/ocelot/wiki/client#notify-credentials)
     * [Status](https://github.com/shankj3/ocelot/wiki/client#build-status)
