@@ -243,10 +243,13 @@ the useage above, the ssh key will be accessible within the script as ~/.ssh/SEC
 
 ### Kubeconfig 
 
-A kubeconfig can be added to ocelot for deployment as a part of the ocelot.yml file. If a kubeconfig is attached to an account, every build running under that account will have it accessible under the default filepath of `kubectl`: `~/.kube/config`
+A kubeconfig can be added to ocelot for deployment as a part of the ocelot.yml file. If a kubeconfig is attached to an account, every build running under that account will have it accessible under the identifier name in the kube directory 
+for example: 
 ```bash
 ocelot creds k8s add -acct shankj3 -kubeconfig=/home/user/kubeconfig.yaml -name cluster_name
 ```
+The above upload will have a kubeconfig accessible under `~/.kube/cluster_name` in the container. It can be specified using the `--kubeconfig` parameter with `kubectl`
+
 
 ### Env
 
