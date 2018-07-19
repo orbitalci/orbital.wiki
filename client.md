@@ -383,3 +383,16 @@ $ ocelot validate -branch testing ocelot.yml
  This branch would not build, the validation error was: branch testing not in the acceptable branches list: master, release\/.*
 ```
 If you do not pass the positional argument of the file location of `ocelot.yml`, the client will attempt to detect one in your current working directory. 
+
+## Trigger a build 
+
+In the process of debugging a build, or before you set up tracking, you may wish to trigger a build yourself. To do so, you can use the `ocelot build` command. If you are in the repo directory, the account / last pushed hash can be detected for you. You must denote the branch with the `-branch` flag. 
+```bash
+$ pwd 
+~/code/shankj3/ocelot
+$ ocelot build -branch master # will build last commit pushed from this local repository 
+$ ocelot build -branch hummuna -latest # will build the remote HEAD of the branch hummuna using the bitbucket API
+$ ocelot build -branch master -hash ab391mc9z38 # will build with the specified hash 
+$ ocelot build -hash ab391mc9z38 # will attempt to get information by looking up the hash ab391mc9z38 in the ocelot database. If it is not found, an error will be returned asking for the branch flag 
+```
+
