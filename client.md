@@ -10,6 +10,13 @@ export ADMIN_HOST=10.111.0.33
 export ADMIN_PORT=31000
 ```
 
+or 
+
+```
+export ADMIN_HOST=ocy-admin-grpc.metaverse.l11.com
+export ADMIN_PORT=443
+```
+
 
 
 If your operating system is windows, the output from the client will be colorless. If you are a mac/linux user and wish to disable the colorized output, you can set the environment variable `NO_COLOR`
