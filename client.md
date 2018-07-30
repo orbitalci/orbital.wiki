@@ -6,7 +6,7 @@ Ocelot utilizes gRPC, so the `ocelot` client is robust. Never fear if you don't 
 
 Add the following environment variables to your .bash_profile:  
 ```
-export ADMIN_HOST=10.1.72.229
+export ADMIN_HOST=10.111.0.33
 export ADMIN_PORT=31000
 ```
 
