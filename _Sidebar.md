@@ -25,3 +25,5 @@
     * [iOS/Baremetal](https://github.com/shankj3/ocelot/wiki/build_configuration#non-docker-builds)
     * [iOS/machineTag](https://github.com/shankj3/ocelot/wiki/machinetagging)
     * [Skipping Builds](https://github.com/shankj3/ocelot/wiki/build_configuration#skipping-builds)
+    * [Binary Downloads](https://github.com/shankj3/ocelot/wiki/build_configuration#binary-downloads)
+    * [Auto Login](https://github.com/shankj3/ocelot/wiki/build_configuration#auto-login)
