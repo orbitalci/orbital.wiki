@@ -220,13 +220,13 @@ notify:
 
 ### Repo Credentials 
 
-For credentials relating to items within your build, such as docker, gradle, or maven, you can upload using the `ocelot creds repo add` command.  
+For credentials relating to items within your build, such as docker, minio, or maven, you can upload using the `ocelot creds repo add` command.  
 
 For example, with a docker repo in a nexus repository with the url `docker-nexus.my-org.com`: 
 ```bash
 $ ocelot creds repo add
 Username:  admin # <- docker login username
-Subtype (nexus|docker|k8s):  docker
+Subtype (nexus|docker|minio):  docker
 Account Name:  shankj3 # <- vcs account name
 Repo Domain for uploading repo artifacts:  docker-nexus.my-org.com
 Password for Repo Integration: #<- e.g. admin123 

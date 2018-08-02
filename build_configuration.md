@@ -134,3 +134,18 @@ The repository with this `ocelot.yml` file will only run on a machine tagged wit
 ## Skipping builds 
 
 Some commits you may not want to trigger a build. If this is the case, include either `[skip ci]` or `[ci skip]` in your commit message. It will signal to ocelot that this push / commit is not worth building. 
+
+## Binary Downloads 
+
+Ocelot will automatically download *certain* binaries for you if it detects that your scripts in your stages call it.  
+The currently supported binary downloads are:
+ - `mc` (the minio client)
+ - `kubectl`
+ - `helm`
+
+## Auto Login 
+
+A few supported credentials that are attached to your VCS account will automatically log in on your behalf:
+ - docker's `config.json` will be populated with all docker credentials
+ - nexus credentials will be written to the `~/.m2` directory and can be referenced 
+ - minio credentials will be rendered to `~/.mc` with the host names keyed by the identifier provided
