@@ -28,4 +28,4 @@
     * [Binary Downloads](https://github.com/shankj3/ocelot/wiki/build_configuration#binary-downloads)
     * [Auto Login](https://github.com/shankj3/ocelot/wiki/build_configuration#auto-login)
   * [Building](https://github.com/shankj3/ocelot/wiki/active_builds)
-    * [Build ENV Variables](https://github.com/shankj3/ocelot/wiki/active_builds#environment-variables)
+    * [Injected ENV Variables](https://github.com/shankj3/ocelot/wiki/active_builds#environment-variables)
