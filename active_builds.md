@@ -2,7 +2,7 @@
 
 ### Environment Variables
 |  Env Name  | significance | 
-|--- |--- |--- |
+|--- |--- |
 | `GIT_HASH` | Long git hash corresponding to what commit is being built  | 
 | `BUILD_ID` | ID given to build by Ocelot |  
 | `GIT_HASH_SHORT` | Short hash (first 7 characters)  |  
