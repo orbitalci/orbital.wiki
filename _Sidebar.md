@@ -27,3 +27,5 @@
     * [Skipping Builds](https://github.com/shankj3/ocelot/wiki/build_configuration#skipping-builds)
     * [Binary Downloads](https://github.com/shankj3/ocelot/wiki/build_configuration#binary-downloads)
     * [Auto Login](https://github.com/shankj3/ocelot/wiki/build_configuration#auto-login)
+  * [Building](https://github.com/shankj3/ocelot/wiki/active-builds)
+    * [Build ENV Variables](https://github.com/shankj3/ocelot/wiki/active-builds#environment-variables)
