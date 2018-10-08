@@ -1,4 +1,5 @@
 # Ocelot Architecture 
+
 Ocelot is a distributed system with 5 components. Four of which are for the CI tool itself and one is the client used to interact and executions actions against the CI server. The four components of the CI tool are admin, worker, hookhandler, and poller. All 4 are stateless so new instances of any can be added to handle additional load. When a new build starts, a clean container with the specified base image in your ocelot.yml will be spawned and your build is then executed inside of that container. When the build is complete, the spawned container is then deleted and removed.    
 
 ## What Ocelot is made of

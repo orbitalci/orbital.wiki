@@ -64,6 +64,7 @@ stages:
 | `script` |  List of commands to run that comprise that stage. If these commands return an exit code other than zero, it is recorded as failed. | Yes  |
 | `env` |  List of environment variables to inject for current stage. |  No  | 
 | `trigger`| Block that defines the conditions in which a stage will be run. Currently, a list of branches can be passed, and the stage will only execute if the build branch is in this list (*Regex supported*).| No |
+| `triggers` | List of sentence-like trigger conditions in which a stage will be run. *add link here* | No | 
 
 
 ### Slack notify fields
@@ -89,6 +90,90 @@ notify:
 ``` 
 
 In the case above, the slack webhook url uploaded with the identifier `ocelot-base` will be used to notify the channel `building` when the build either passes or fails. So no matter what, your slack will light up.
+
+## Conditional stages  
+
+Some stages only need to be run under certain conditions. There are two ways to accomplish that: the old way (trigger block, branches only) and the **new** way, which is for filepath checking, commit message checking, and branch checking all wrapped into one. 
+
+### `trigger`
+
+With the old school `trigger` block, you can set stages to only run when the active branch (regex) matches one of the branches in the `branches` list. 
+```yaml
+  trigger:
+    branches:
+      - master
+      - release\/.* 
+```
+
+In this example, only `master` or `release/.*` branches will result in this stage being run 
+
+### `triggers` 
+
+With the new triggers field, you can supply an array of quasi-sentences with certain tokens to set conditions on the stage. 
+
+#### Condition Types
+
+##### filepaths 
+
+To restrict the stage to certain filepaths, use the `\filepath` directive 
+```yaml
+triggers:
+# if files in src/main/java and src/test/java are changed, then this stage will execute
+- \filepath src/main/java && src/test/java
+```
+
+##### branch 
+
+To restrict the stage to certain branches, use the `\branch` directive
+```yaml 
+triggers:
+# if branch is master or develop, then this stage will execute
+- \branch master||develop 
+```
+
+##### commit messages
+
+Use the `\text` directive to restrict the stage run to specific strings in commit messages. All the commit messages will be searched, and if there is a match for the value defined by `\text`, then the stage will execute 
+
+```yaml
+triggers:
+# only run stage if one of the commit messages contains schema_changed
+- \text schema_changed
+```
+
+##### operators for a single directive type
+
+
+If there are multiple filepaths and they need to be logically grouped, combine values with `||` for *OR* and `&&` for *AND*. **Only one type of logical operator is allowed, which means EITHER `||` OR `&&` can be used for a single directive type, not both.**
+```yaml 
+triggers:
+# ALLOWED: if the branch is any of master, develop, or release.*, then the stage will run
+- \branch master || develop || release\/.*
+# ALLOWED: if both schema_changed and trigger_build are somewhere 
+#  in the commit messages for this push, then the stage will execute 
+- \text schema_changed && trigger_build
+# NOT ALLOWED: this will just fail, as multiple operators are not supported  
+- \filepath src/main/java && src/test/java || src/main/resources 
+```
+
+#### Combining types 
+
+Multiple types can be combined to create custom trigger conditons, they just must also use only one type of operator. These **do not** use the same operator tokens as the delinations between single directive types. Logically combining different types will use `and`/`or`. **Again, each triggers list item may contain EITHER `and` OR `or`, not both.**
+
+**Examples:**  
+Run a stage if the active branch is either `master` or `release` and one of the commit messages contains `schema_changed` and `trigger_stage`:
+```yaml
+triggers:
+- \branch master||release and \text schema_changed && trigger_stage
+```
+
+Run a stage if active branch is either `master` or `develop`, the database sql was changed in `resources/`, and one of the commit messages contains `schema_changed`:
+```yaml
+triggers:
+- \branch master||develop and \text schema_changed and \filepath resources
+```
+
+
 
 ## Non-docker builds 
 
