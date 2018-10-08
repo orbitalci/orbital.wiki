@@ -64,7 +64,7 @@ stages:
 | `script` |  List of commands to run that comprise that stage. If these commands return an exit code other than zero, it is recorded as failed. | Yes  |
 | `env` |  List of environment variables to inject for current stage. |  No  | 
 | `trigger`| Block that defines the conditions in which a stage will be run. Currently, a list of branches can be passed, and the stage will only execute if the build branch is in this list (*Regex supported*).| No |
-| `triggers` | List of sentence-like trigger conditions in which a stage will be run. *add link here* | No | 
+| `triggers` | List of sentence-like trigger conditions in which a stage will be run. [triggers section](./build_configuration#triggers) | No | 
 
 
 ### Slack notify fields
