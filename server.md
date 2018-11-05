@@ -63,7 +63,7 @@ Configuration relies on a mix of environment variables, and key/value settings i
 | `config/ocelot/postgres/location` | `hostname or IP for PostgreSQL server` |
 | `config/ocelot/postgres/port` | `PostgreSQL port#, e.g. 5432`|
 | `config/ocelot/vault/secretbackend` | One of the following: `kv`, `database` | (Optional) The Vault secret engine we are using for PostgreSQL. Default value: kv |
-| `config/ocelot/postgres/username` |  | (Required if secretbackend=database) Ocelot's PostgreSQL user |
+| `config/ocelot/postgres/username` |  | Ocelot's PostgreSQL user (Required if secretbackend=database - User should have CREATEROLE, and access to Ocelot's tables) |
 
 ## Vault configuration
 ### If using Postgres w/ static credentials
