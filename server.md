@@ -16,6 +16,9 @@ There is a `make` target for building these services into docker-compatible cont
 
 When deploying from the source code, run the following commands to build
 
+### generated code
+`make proto` - Run the protobuf compiler to generate models. You will need to re-run this if you change any .proto files
+
 ### local / dev build
 
 `make local` - For a development build
