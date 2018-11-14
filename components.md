@@ -4,6 +4,17 @@ Currently the `hookhandler`, `admin`, and `poller` services can be deployed onto
 
 The `werker` node cannot currently be deployed into kubernetes. It is recommended that it be deployed onto its own VM, especially when using the `docker` builder implementation as docker is greedy and most builds include a docker build within them. More optimizations will follow to make this less of a necessity. 
 
+## poller 
+
+The poller service is packaged up in a docker image. It consists of two components in an ubuntu container: a service that is attached to NSQ and listens for `poll_please` events, and a binary that runs on cron jobs to check for changes in repos. 
+
+### nsq poll component
+This component attaches to NSQd to listen for `poll_please` and `no_poll_please` events that are sent from the `admin` service. When it recieves a `poll_please` event with the repo to track, which branhces to track, and at what cron interval to track them, it will write out a cron job to the docker container. When a message is recieved on `no_poll_please`, it will remove the cron job. 
+
+### change checker component
+This component is a binary in the container that is run in the cron job to look for any recent changes on whichever branches are being tracked. When it is run, it will look in the database at that repository to see if the HEAD commit of the related branch is the same as the one logged in the database. If it is, then no action is taken. If the commit hashes are different, then changecheck will build out a list of commits that starts at the most recent HEAD and ends at the last commit hash entry in the database for that branch. That will be the list of commits that are used to trigger stages off of. With all the commit data now in tow, changecheck will generate out a werker build task object and put it on the queue for the `werker` service to process. Finally, the database will be updated to reflect the most recently checked commit hash. 
+
+
 ## werker 
 
 The building service can be deployed in different modes: 
