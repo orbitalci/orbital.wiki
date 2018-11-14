@@ -113,7 +113,7 @@ With the new triggers field, you can supply an array of quasi-sentences with cer
 
 #### Condition Types
 
->##### caveat for commit text / filepath changed stage triggering
+>#### caveat for commit text / filepath changed stage triggering
 > This will always work if ocelot is building via webhook, as webhooks will include every commit that was included in the push event. However, if the build is generated using the `poller` service, and the commit datetime is *earlier* than that of the last commit checked in the poller service, the full commit history may not be available. This will likely only happen when there is a merge event, and the branch that is being merged into `master` or `develop` has been around long enough that  `master`/`develop` has already been updated. When the two trees are merged, the older commmits that were in the feature branch will inserted into the new tree *before* the latest head commit of master. Therefore, when the change list is generated, it stop at the last head before the merge, and miss the older commits. 
 
 ##### filepaths 
