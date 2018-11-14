@@ -21,16 +21,16 @@ Regardless of the type, there are multiple configurations that can be made, eith
 
 | Flag                 | Environment Variable   | Description                                                                                                                                      | Default   |
 | :------------        | ---------------------- | -------------                                                                                                                                    | --------- |
-| consul-host          | CONSUL_HOST            | address of consul to connect to for database configuration and storing build data                                                                | localhost |
-| consul-port          | CONSUL_PORT            | port of consul to connect to for db configuration and storing build data                                                                         | 8500      |
-| type                 | TYPE                   | type of werker to create: `docker exec ssh`                                                                                                      | docker    |
-| register-ip          | REGISTER_IP            | ip to write into configuration so that admin can locate active builds on the werker machine. this is for streaming live logs and killing builds. | localhost |
-| log-level            | LOG_LEVEL              | level to set werker logger at                                                                                                                    | info      |
-| grpc-port            | GRPC_PORT              | port to set the gRPC server on. the gRPC server in the werker is for killing builds and streaming live logs                                      | 9099      |
-| name                 | NAME                   | name to register with in consul                                                                                                                  | hostname  |
-| healthcheck-interval | HEALTHCHECK_INTERVAL   | interval in seconds to check for dependent services (consul, db, disk space) to be up                                                            | 60        |
-| disk-pause-path      | DISK_PAUSE_PATH        | location of filepath to check for disk usage in healthy maintainer. If this is not set, then disk usage will not be analyzed [see docs](https://github.com/shankj3/ocelot/wiki/components#werker-health-checker)                    | -         |
-| disk-pause-threshold | DISK_PAUSE_THRESHOLD   | about of free disk that must be availbable, otherwide the werker will stop building                                                              | 1G        |
+| `consul-host`          | CONSUL_HOST            | address of consul to connect to for database configuration and storing build data                                                                | localhost |
+| `onsul-port`          | CONSUL_PORT            | port of consul to connect to for db configuration and storing build data                                                                         | 8500      |
+| `type`                 | TYPE                   | type of werker to create: `docker exec ssh`                                                                                                      | docker    |
+| `register-ip`          | REGISTER_IP            | ip to write into configuration so that admin can locate active builds on the werker machine. this is for streaming live logs and killing builds. | localhost |
+| `log-level`            | LOG_LEVEL              | level to set werker logger at                                                                                                                    | `info`      |
+| `grpc-port`            | GRPC_PORT              | port to set the gRPC server on. the gRPC server in the werker is for killing builds and streaming live logs                                      | 9099      |
+| `name`                 | NAME                   | name to register with in consul                                                                                                                  | hostname  |
+| `healthcheck-interval` | HEALTHCHECK_INTERVAL   | interval in seconds to check for dependent services (consul, db, disk space) to be up                                                            | 60        |
+| `disk-pause-path`      | DISK_PAUSE_PATH        | location of filepath to check for disk usage in healthy maintainer. If this is not set, then disk usage will not be analyzed [see docs](https://github.com/shankj3/ocelot/wiki/components#werker-health-checker)                    | -         |
+| `disk-pause-threshold` | DISK_PAUSE_THRESHOLD   | about of free disk that must be availbable, otherwide the werker will stop building                                                              | 1G        |
 
 ---
 
@@ -56,11 +56,11 @@ if you select `-type=ssh`, then you must configure the connection setting
 
 | Flag            | Environment Variable   | Description                                                             | Default   |
 | :------------   | ---------------------- | -------------                                                           | --------- |
-| ssh-host        | SSH_HOST               | host to connect to for performing builds on                             | -         |
-| ssh-port        | SSH_PORT               | ssh connection port                                                     | 22        |
-| ssh-private-key | SSH_PRIVATE_KEY        | location of private key (e.g. `~/.ssh/id_rsa`) for connection to server | -         |
-| ssh-user        | SSH_USER               | user to connect as                                                      | root      |
-| ssh-password    | SSH_PASSWORD           | password for ssh user, if no private key                                | -         |
+| `ssh-host`        | SSH_HOST               | host to connect to for performing builds on                             | -         |
+| `ssh-port`        | SSH_PORT               | ssh connection port                                                     | 22        |
+| `ssh-private-key` | SSH_PRIVATE_KEY        | location of private key (e.g. `~/.ssh/id_rsa`) for connection to server | -         |
+| `ssh-user`        | SSH_USER               | user to connect as                                                      | root      |
+| `ssh-password`    | SSH_PASSWORD           | password for ssh user, if no private key                                | -         |
 
 #### exec specific configuration 
 
