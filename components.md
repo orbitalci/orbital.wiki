@@ -10,9 +10,12 @@ The werker can be run three different ways
 
 ### deployment configuration
 
-The building service can be deployed in different modes: `docker` for building in docker containers, `exec` for building on the machine it is deployed on, and `ssh` for building on a remote machine. 
+The building service can be deployed in different modes: 
+  - `docker` for building in docker containers
+  - `exec` for building on the machine it is deployed 
+  - `ssh` for building on a remote machine
 
-Regardless of the type, there are multiple configurations that can be made, either with command line flags or environment variables: 
+Regardless of the type, there are multiple configurations that can be made, either with command line flags or environment variables. 
 
 #### werker global configuration
 
@@ -26,10 +29,28 @@ Regardless of the type, there are multiple configurations that can be made, eith
 | grpc-port            | GRPC_PORT              | port to set the gRPC server on. the gRPC server in the werker is for killing builds and streaming live logs                                      | 9099      |
 | name                 | NAME                   | name to register with in consul                                                                                                                  | hostname  |
 | healthcheck-interval | HEALTHCHECK_INTERVAL   | interval in seconds to check for dependent services (consul, db, disk space) to be up                                                            | 60        |
-| disk-pause-path      | DISK_PAUSE_PATH        | location of filepath to check for disk usage in healthy maintainer. If this is not set, then disk usage will not be analyzed                     | -         |
+| disk-pause-path      | DISK_PAUSE_PATH        | location of filepath to check for disk usage in healthy maintainer. If this is not set, then disk usage will not be analyzed [see docs](https://github.com/shankj3/ocelot/wiki/components#werker-health-checker)                    | -         |
 | disk-pause-threshold | DISK_PAUSE_THRESHOLD   | about of free disk that must be availbable, otherwide the werker will stop building                                                              | 1G        |
 
+---
+
+There are also more specific configurations, depending on the type of werker that is deployed. 
+
 #### ssh specific configuration 
+
+
+the SSH implementation will execute the build commands on a remote host. 
+
+To use this and get expected results, make sure to configure `sshd` correctly on the remote host. 
+
+**the machine that will be ssh-ed to for build execution needs these things modified**: 
+ - `/etc/ssh/sshd_config`
+    - `AcceptEnv LANG *`
+        - this is required so that you can pass environment variables to the ssh session
+    - `PermitUserEnvironment yes`
+        - see above reason 
+- `echo "PATH=/usr/bin:/bin:/usr/sbin:/sbin:/usr/local/sbin:/usr/local/bin" >> ~/.ssh/environment` 
+    - at least for mac, not all the normal bin paths are put on the ssh session's path, so you have to add a few and put it in the `~/.ssh` directory of the user you will be connecting as
 
 if you select `-type=ssh`, then you must configure the connection setting
 
@@ -43,45 +64,11 @@ if you select `-type=ssh`, then you must configure the connection setting
 
 #### exec specific configuration 
 
-For builds that will execute on the host that werker is running on, there is only one flag and its complementary environment variable, `-tags` / `TAGS`. When tags are supplied, the werker node will only look for builds that have been queued up under that specific tag. You can see how that plays out in the `ocelot.yml` [here](https://github.com/shankj3/ocelot/wiki/build_configuration#non-docker-builds). 
-
-
-### werker build configuration types 
-
-#### docker
-This implementation of the werker will spawn docker containers for its builds, and destroys them upon build completion. It is the most efficient to run as a systemd service. 
-
-The service file could look as follows: 
-```
-[Unit]
-Description=ocelot werker agent
-
-[Service]
-EnvironmentFile=/etc/werker/environment
-ExecStart=/usr/bin/werker
-Restart=always
-RestartSec=3
-
-[Install]
-```
-
-With an environment file to drive configuration: 
-```
-VAULT_TOKEN="token"
-VAULT_ADDR="vault-addr"
-CONSUL_HTTP_ADDR="http://localhost:8500"
-CONSUL_HOST="localhost"
-CONSUL_PORT="8500"
-NSQLOOKUPD_IP="10.1.x.x"
-NSQLOOKUPD_PORT="4151"
-REGISTER_IP="${externally_accessible_ip}"
-LOG_LEVEL="debug"
-PATH_PREFIX=""
-```
-
-#### exec 
 
 This implementation will shell out commands to the host machine. Use this when you can't build in a docker container *cough ios*. It will not be as clean as the entire environment will not be destroyed upon completion of the build. 
+
+For builds that will execute on the host that werker is running on, there is only one flag and its complementary environment variable, `-tags` / `TAGS`. When tags are supplied, the werker node will only look for builds that have been queued up under that specific tag. You can see how that plays out in the `ocelot.yml` [here](https://github.com/shankj3/ocelot/wiki/build_configuration#non-docker-builds). 
+
 
 If running for *ios*, then you can run it as a LaunchDaemon.  
 
@@ -151,18 +138,39 @@ Example plist:
 </plist>
 ```
 
+#### docker deployment
+This implementation of the werker will spawn docker containers for its builds, and destroys them upon build completion. It is the most efficient to run as a systemd service. 
 
-#### ssh
+The service file could look as follows: 
+```
+[Unit]
+Description=ocelot werker agent
 
-the SSH implementation will execute the build commands on a remote host. 
+[Service]
+EnvironmentFile=/etc/werker/environment
+ExecStart=/usr/bin/werker
+Restart=always
+RestartSec=3
 
-To use this and get expected results, make sure to configure `sshd` correctly on the remote host. 
+[Install]
+```
 
-**the machine that will be ssh-ed to for build execution needs these things modified**: 
- - `/etc/ssh/sshd_config`
-    - `AcceptEnv LANG *`
-        - this is required so that you can pass environment variables to the ssh session
-    - `PermitUserEnvironment yes`
-        - see above reason 
-- `echo "PATH=/usr/bin:/bin:/usr/sbin:/sbin:/usr/local/sbin:/usr/local/bin" >> ~/.ssh/environment` 
-    - at least for mac, not all the normal bin paths are put on the ssh session's path, so you have to add a few and put it in the `~/.ssh` directory of the user you will be connecting as
+With an environment file to drive configuration: 
+```
+VAULT_TOKEN="token"
+VAULT_ADDR="vault-addr"
+CONSUL_HTTP_ADDR="http://localhost:8500"
+CONSUL_HOST="localhost"
+CONSUL_PORT="8500"
+NSQLOOKUPD_IP="10.1.x.x"
+NSQLOOKUPD_PORT="4151"
+REGISTER_IP="${externally_accessible_ip}"
+LOG_LEVEL="debug"
+PATH_PREFIX=""
+```
+
+### werker health checker 
+
+To prevent builds from being picked up off the queue when there are not adequate services to either build them or report them, the `werker` service has a notion of health checking. By default, it will check on an interval the connection to storage, vault, and consul. If any of these connections are corrupted, the werker will go into a failing state and refuse to pick up new builds. This will be reflected in the werker logs as well as by prometheus metrics: `ocelot_werker_paused{failed_dependency="store|remoteConfig|diskUtility"}`. 
+
+The failure of a build by external factors can also be determined by the amount of disk space left on the host. This is especially true for docker builds, but can be applied to exec builds as well. To mitigate this issue, `werker` can be configured to also check disk space of a path to ensure that there is adequate room for new docker builds. Two flags will configure this: `disk-pause-path` and `disk-pause-threshold`. If the `disk-pause-path` is set, then the werker will examine the free space available at that path. If the free space is less than the `disk-pause-path` (default 1GB), then the werker will stop. **It is *highly* recommended that this value be set for all docker werker nodes, as disk space will fill up fast if not adequately maintained, and it will fail builds if there is not enough room.**
