@@ -8,7 +8,47 @@ The `werker` node cannot currently be deployed into kubernetes. It is recommende
 
 The werker can be run three different ways 
 
-### docker
+### deployment configuration
+
+The building service can be deployed in different modes: `docker` for building in docker containers, `exec` for building on the machine it is deployed on, and `ssh` for building on a remote machine. 
+
+Regardless of the type, there are multiple configurations that can be made, either with command line flags or environment variables: 
+
+#### werker global configuration
+
+| Flag                 | Environment Variable   | Description                                                                                                                                      | Default   |
+| :------------        | ---------------------- | -------------                                                                                                                                    | --------- |
+| consul-host          | CONSUL_HOST            | address of consul to connect to for database configuration and storing build data                                                                | localhost |
+| consul-port          | CONSUL_PORT            | port of consul to connect to for db configuration and storing build data                                                                         | 8500      |
+| type                 | TYPE                   | type of werker to create: `docker exec ssh`                                                                                                      | docker    |
+| register-ip          | REGISTER_IP            | ip to write into configuration so that admin can locate active builds on the werker machine. this is for streaming live logs and killing builds. | localhost |
+| log-level            | LOG_LEVEL              | level to set werker logger at                                                                                                                    | info      |
+| grpc-port            | GRPC_PORT              | port to set the gRPC server on. the gRPC server in the werker is for killing builds and streaming live logs                                      | 9099      |
+| name                 | NAME                   | name to register with in consul                                                                                                                  | hostname  |
+| healthcheck-interval | HEALTHCHECK_INTERVAL   | interval in seconds to check for dependent services (consul, db, disk space) to be up                                                            | 60        |
+| disk-pause-path      | DISK_PAUSE_PATH        | location of filepath to check for disk usage in healthy maintainer. If this is not set, then disk usage will not be analyzed                     | -         |
+| disk-pause-threshold | DISK_PAUSE_THRESHOLD   | about of free disk that must be availbable, otherwide the werker will stop building                                                              | 1G        |
+
+#### ssh specific configuration 
+
+if you select `-type=ssh`, then you must configure the connection setting
+
+| Flag            | Environment Variable   | Description                                                             | Default   |
+| :------------   | ---------------------- | -------------                                                           | --------- |
+| ssh-host        | SSH_HOST               | host to connect to for performing builds on                             | -         |
+| ssh-port        | SSH_PORT               | ssh connection port                                                     | 22        |
+| ssh-private-key | SSH_PRIVATE_KEY        | location of private key (e.g. `~/.ssh/id_rsa`) for connection to server | -         |
+| ssh-user        | SSH_USER               | user to connect as                                                      | root      |
+| ssh-password    | SSH_PASSWORD           | password for ssh user, if no private key                                | -         |
+
+#### exec specific configuration 
+
+For builds that will execute on the host that werker is running on, there is only one flag and its complementary environment variable, `-tags` / `TAGS`. When tags are supplied, the werker node will only look for builds that have been queued up under that specific tag. You can see how that plays out in the `ocelot.yml` [here](https://github.com/shankj3/ocelot/wiki/build_configuration#non-docker-builds). 
+
+
+### werker build configuration types 
+
+#### docker
 This implementation of the werker will spawn docker containers for its builds, and destroys them upon build completion. It is the most efficient to run as a systemd service. 
 
 The service file could look as follows: 
@@ -39,7 +79,7 @@ LOG_LEVEL="debug"
 PATH_PREFIX=""
 ```
 
-### exec 
+#### exec 
 
 This implementation will shell out commands to the host machine. Use this when you can't build in a docker container *cough ios*. It will not be as clean as the entire environment will not be destroyed upon completion of the build. 
 
@@ -112,7 +152,7 @@ Example plist:
 ```
 
 
-### ssh
+#### ssh
 
 the SSH implementation will execute the build commands on a remote host. 
 
