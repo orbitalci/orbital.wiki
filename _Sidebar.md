@@ -21,6 +21,7 @@
       * [Server deploy](https://github.com/shankj3/ocelot/wiki/server#deploying-an-ocelot-server)
   * [Components](https://github.com/shankj3/ocelot/wiki/components)
     * [Werker](https://github.com/shankj3/ocelot/wiki/components#werker)
+      * [Health Checks](https://github.com/shankj3/ocelot/wiki/components#werker-health-checker)
   * [Build Configuration](https://github.com/shankj3/ocelot/wiki/build_configuration)
     * [Top Level](https://github.com/shankj3/ocelot/wiki/build_configuration#top-level-fields)
     * [Stages](https://github.com/shankj3/ocelot/wiki/build_configuration#stage-fields)
