@@ -5,12 +5,13 @@ The Ocelot server is decomposed into several services that may be run on a singl
 There is a `make` target for building these services into docker-compatible containers
 
 ### Ocelot services
-| Service  | Description |
-|---| --- |
-| admin | Recieves Ocelot cli gRPC calls |
-| werker | Pulls work of NSQ message queue, performs build |
-| hookhandler | Recieves signal for build, triggers werker |
-| poller | Periodically checks for changes when running in a polling mode. Signals hookhandler |
+
+|   Service   |                                     Description                                     |
+|-------------|-------------------------------------------------------------------------------------|
+| admin       | Recieves Ocelot cli gRPC calls                                                      |
+| werker      | Pulls work of NSQ message queue, performs build                                     |
+| hookhandler | Recieves signal for build, triggers werker                                          |
+| poller      | Periodically checks for changes when running in a polling mode. Signals hookhandler |
 
 ## Build commands
 
@@ -45,35 +46,35 @@ The service containers use a multi-stage docker build:
 The Ocelot components may run as local processes, or as docker containers. 
 
 ## External service dependencies
-| External service  | Description of usage | Required |
-|---|---|---|
-| Consul | Ocelot configuration, Vault backend | Yes |
-| Vault | Secrets storage | Yes |
-| Postgresql | Ocelot logs | Yes |
-| Nsqd | Receives, queues, and delivers messages to NSQ clients | Yes |
-| Nsqlookupd | Manages topolgy information for NSQ clusters | Yes |
-| Nsqadmind |  WebUI to view cluster stats, perform administrative tasks for NSQ clusters | No |
-| Nexus | self-hosted artifact repo | No |
+| External service | Description of usage                                                       | Required |
+|:-----------------|:---------------------------------------------------------------------------|:---------|
+| Consul           | Ocelot configuration, Vault backend                                        | Yes      |
+| Vault            | Secrets storage                                                            | Yes      |
+| Postgresql       | Ocelot logs                                                                | Yes      |
+| Nsqd             | Receives, queues, and delivers messages to NSQ clients                     | Yes      |
+| Nsqlookupd       | Manages topolgy information for NSQ clusters                               | Yes      |
+| Nsqadmind        | WebUI to view cluster stats, perform administrative tasks for NSQ clusters | No       |
+| Nexus            | self-hosted artifact repo                                                  | No       |
 
 Configuration relies on a mix of environment variables, and key/value settings in Consul
 
 ## Consul configuration
 ### Ocelot-specific settings
-| Key | Expected Values | Description |
-|---|---|---|
-| `config/ocelot/storagetype` | One of the following: `postgres`, `filesystem` | |
-| `config/ocelot/postgres/db` | `<Ocelot Postgresql database name, e.g., postgres>` | The name of the PostgreSQL database that Ocelot will use|
-| `config/ocelot/postgres/location` | `hostname or IP for PostgreSQL server` |
-| `config/ocelot/postgres/port` | `PostgreSQL port#, e.g. 5432`|
-| `config/ocelot/postgres/username` |  | Ocelot's PostgreSQL user (Required if secretbackend=database - User should have CREATEROLE, and access to Ocelot's tables) |
-| `config/ocelot/postgres/vault/secretsengine` | One of the following: `kv`, `database` | (Optional) The Vault secret engine we are using for PostgreSQL. Default value: kv |
-| `config/ocelot/postgres/vault/rolename` | ex. `ocelot`, for vault path `databases/role/ocelot` | The vault role name for reading dynamic postgres creds (Required if using `database` secretsengine)
+| Key                                            | Expected Values                                        | Description                                                                                                                  |
+| :--------------------------------------------- | :----------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------- |
+| `config/ocelot/storagetype`                    | One of the following: `postgres`, `filesystem`         |                                                                                                                              |
+| `config/ocelot/postgres/db`                    | `<Ocelot Postgresql database name, e.g., postgres>`    | The name of the PostgreSQL database that Ocelot will use                                                                     |
+| `config/ocelot/postgres/location`              | `hostname or IP for PostgreSQL server`                 |                                                                                                                              |
+| `config/ocelot/postgres/port`                  | `PostgreSQL port#, e.g. 5432`                          |                                                                                                                              |
+| `config/ocelot/postgres/username`              |                                                        | Ocelot's PostgreSQL user (Required if secretbackend=database - User should have CREATEROLE, and access to Ocelot's tables)   |
+| `config/ocelot/postgres/vault/secretsengine`   | One of the following: `kv`, `database`                 | (Optional) The Vault secret engine we are using for PostgreSQL. Default value: kv                                            |
+| `config/ocelot/postgres/vault/rolename`        | ex. `ocelot`, for vault path `databases/role/ocelot`   | The vault role name for reading dynamic postgres creds (Required if using `database` secretsengine)                          |
 
 ## Vault configuration
 ### If using Postgres w/ static credentials
 
-| Key | Expected Values | Description |
-|---|---|---|
+| Key                                               | Expected Values        | Description                                                                               |
+|:--------------------------------------------------|:-----------------------|:------------------------------------------------------------------------------------------|
 | `secret/data/config/ocelot/postgres/clientsecret` | `<plaintext password>` | The plaintext password for the corresponding PostgreSQL username + database put in Consul |
 
 ### If using Postgres w/ dynamic credentials
@@ -100,18 +101,18 @@ Vault will generate unique PostgreSQL users that
 ## Runtime configuration environment Variables for Ocelot
 Ocelot services rely on some environment variables, as well as Consul for configuration. 
 
-| Environment Variable | Expected Values | Used by Ocelot service/dependency |
-|---|---|---|
-| `VAULT_TOKEN` | | admin, hookhandler, werker, poller |
-| `VAULT_ADDR` | | admin, hookhandler, werker, poller |
-| `CONSUL_HTTP_ADDR` | | werker |
-| `CONSUL_HOST` | | admin, hookhandler, werker, poller |
-| `NSQLOOKUPD_IP` | | admin, hookhandler, werker, poller |
-| `NSQD_IP` | | admin, hookhandler, werker, poller |
-| `REGISTER_IP` | | werker |
-| `LOG_LEVEL` | | hookhandler |
-| `DBHOST` | | |
-| `ADMIN_HOST` | | Ocelot cli |
-| `ADMIN_PORT` | | Ocelot cli |
-| `NO_USE_TLS` | true, false | Ocelot cli
-| `USE_TLS` | true, false | Ocelot cli
+| Environment Variable | Expected Values | Used by Ocelot service/dependency  |
+|:---------------------|:----------------|:-----------------------------------|
+| `VAULT_TOKEN`        |                 | admin, hookhandler, werker, poller |
+| `VAULT_ADDR`         |                 | admin, hookhandler, werker, poller |
+| `CONSUL_HTTP_ADDR`   |                 | werker                             |
+| `CONSUL_HOST`        |                 | admin, hookhandler, werker, poller |
+| `NSQLOOKUPD_IP`      |                 | admin, hookhandler, werker, poller |
+| `NSQD_IP`            |                 | admin, hookhandler, werker, poller |
+| `REGISTER_IP`        |                 | werker                             |
+| `LOG_LEVEL`          |                 | hookhandler                        |
+| `DBHOST`             |                 |                                    |
+| `ADMIN_HOST`         |                 | Ocelot cli                         |
+| `ADMIN_PORT`         |                 | Ocelot cli                         |
+| `NO_USE_TLS`         | true, false     | Ocelot cli                         |
+| `USE_TLS`            | true, false     | Ocelot cli                         |
