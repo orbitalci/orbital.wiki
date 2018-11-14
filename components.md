@@ -8,21 +8,29 @@ The `werker` node cannot currently be deployed into kubernetes. It is recommende
 
 The poller service is packaged up in a docker image. It consists of two components in an ubuntu container: a service that is attached to NSQ and listens for `poll_please` events, and a binary that runs on cron jobs to check for changes in repos. 
 
-### nsq poll component
+### NSQ Poll Component
 This component attaches to NSQd to listen for `poll_please` and `no_poll_please` events that are sent from the `admin` service. When it recieves a `poll_please` event with the repo to track, which branhces to track, and at what cron interval to track them, it will write out a cron job to the docker container. When a message is recieved on `no_poll_please`, it will remove the cron job. 
 
-### change checker component
+### Change Checker Component
 This component is a binary in the container that is run in the cron job to look for any recent changes on whichever branches are being tracked. When it is run, it will look in the database at that repository to see if the HEAD commit of the related branch is the same as the one logged in the database. If it is, then no action is taken. If the commit hashes are different, then changecheck will build out a list of commits that starts at the most recent HEAD and ends at the last commit hash entry in the database for that branch. That will be the list of commits that are used to trigger stages off of. With all the commit data now in tow, changecheck will generate out a werker build task object and put it on the queue for the `werker` service to process. Finally, the database will be updated to reflect the most recently checked commit hash. 
 
 
 ## werker 
 
+The werker component performs the actual builds. It will take messages off of the NSQ queue, use Vault to render any secrets required for the build into the build environment, and notify / store the results of the build. 
+
+### Werker Health Checker 
+
+To prevent builds from being picked up off the queue when there are not adequate services to either build them or report them, the `werker` service has a notion of health checking. By default, it will check on an interval the connection to storage, vault, and consul. If any of these connections are corrupted, the werker will go into a failing state and refuse to pick up new builds. This will be reflected in the werker logs as well as by prometheus metrics: `ocelot_werker_paused{failed_dependency="store|remoteConfig|diskUtility"}`. 
+
+The failure of a build by external factors can also be determined by the amount of disk space left on the host. This is especially true for docker builds, but can be applied to exec builds as well. To mitigate this issue, `werker` can be configured to also check disk space of a path to ensure that there is adequate room for new docker builds. Two flags will configure this: `disk-pause-path` and `disk-pause-threshold`. If the `disk-pause-path` is set, then the werker will examine the free space available at that path. If the free space is less than the `disk-pause-path` (default 1GB), then the werker will stop. **It is *highly* recommended that this value be set for all docker werker nodes, as disk space will fill up fast if not adequately maintained, and it will fail builds if there is not enough room.**
+
+### Deployment
+
 The building service can be deployed in different modes: 
   - `docker` for building in docker containers
   - `exec` for building on the machine it is deployed 
-  - `ssh` for building on a remote machine
-
-### Deployment
+  - `ssh` for building on a remote machine  
 
 Regardless of the type, there are multiple configurations that can be made, either with command line flags or environment variables. 
 
@@ -179,9 +187,3 @@ PATH_PREFIX=""
 DISK_PAUSE_PATH="/var/lib/docker" # wherever your docker is configured to store its data
 DISK_PAUSE_THRESHOLD="2G"
 ```
-
-### Werker Health Checker 
-
-To prevent builds from being picked up off the queue when there are not adequate services to either build them or report them, the `werker` service has a notion of health checking. By default, it will check on an interval the connection to storage, vault, and consul. If any of these connections are corrupted, the werker will go into a failing state and refuse to pick up new builds. This will be reflected in the werker logs as well as by prometheus metrics: `ocelot_werker_paused{failed_dependency="store|remoteConfig|diskUtility"}`. 
-
-The failure of a build by external factors can also be determined by the amount of disk space left on the host. This is especially true for docker builds, but can be applied to exec builds as well. To mitigate this issue, `werker` can be configured to also check disk space of a path to ensure that there is adequate room for new docker builds. Two flags will configure this: `disk-pause-path` and `disk-pause-threshold`. If the `disk-pause-path` is set, then the werker will examine the free space available at that path. If the free space is less than the `disk-pause-path` (default 1GB), then the werker will stop. **It is *highly* recommended that this value be set for all docker werker nodes, as disk space will fill up fast if not adequately maintained, and it will fail builds if there is not enough room.**
