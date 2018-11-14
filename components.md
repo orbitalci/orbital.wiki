@@ -22,7 +22,7 @@ Regardless of the type, there are multiple configurations that can be made, eith
 | Flag                 | Environment Variable   | Description                                                                                                                                      | Default   |
 | :------------        | ---------------------- | -------------                                                                                                                                    | --------- |
 | `consul-host`          | CONSUL_HOST            | address of consul to connect to for database configuration and storing build data                                                                | localhost |
-| `onsul-port`          | CONSUL_PORT            | port of consul to connect to for db configuration and storing build data                                                                         | 8500      |
+| `consul-port`          | CONSUL_PORT            | port of consul to connect to for db configuration and storing build data                                                                         | 8500      |
 | `type`                 | TYPE                   | type of werker to create: `docker exec ssh`                                                                                                      | docker    |
 | `register-ip`          | REGISTER_IP            | ip to write into configuration so that admin can locate active builds on the werker machine. this is for streaming live logs and killing builds. | localhost |
 | `log-level`            | LOG_LEVEL              | level to set werker logger at                                                                                                                    | `info`      |
