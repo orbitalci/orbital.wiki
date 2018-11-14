@@ -6,18 +6,16 @@ The `werker` node cannot currently be deployed into kubernetes. It is recommende
 
 ## werker 
 
-The werker can be run three different ways 
-
-### deployment configuration
-
 The building service can be deployed in different modes: 
   - `docker` for building in docker containers
   - `exec` for building on the machine it is deployed 
   - `ssh` for building on a remote machine
 
+### Deployment
+
 Regardless of the type, there are multiple configurations that can be made, either with command line flags or environment variables. 
 
-#### werker global configuration
+#### Werker Global Configuration
 
 | Flag                 | Environment Variable   | Description                                                                                                                                      | Default   |
 | :------------        | ---------------------- | -------------                                                                                                                                    | --------- |
@@ -36,7 +34,7 @@ Regardless of the type, there are multiple configurations that can be made, eith
 
 There are also more specific configurations, depending on the type of werker that is deployed. 
 
-#### ssh specific configuration 
+#### SSH Specific Configuration 
 
 
 the SSH implementation will execute the build commands on a remote host. 
@@ -62,7 +60,7 @@ if you select `-type=ssh`, then you must configure the connection setting
 | `ssh-user`        | SSH_USER               | user to connect as                                                      | root      |
 | `ssh-password`    | SSH_PASSWORD           | password for ssh user, if no private key                                | -         |
 
-#### exec specific configuration 
+#### Exec Specific Configuration 
 
 
 This implementation will shell out commands to the host machine. Use this when you can't build in a docker container *cough ios*. It will not be as clean as the entire environment will not be destroyed upon completion of the build. 
@@ -138,8 +136,8 @@ Example plist:
 </plist>
 ```
 
-#### docker deployment
-This implementation of the werker will spawn docker containers for its builds, and destroys them upon build completion. It is the most efficient to run as a systemd service. 
+#### Docker Deployment Configuration
+This implementation of the werker will spawn docker containers for its builds, and destroys them upon build completion. It is the most efficient to run as a systemd service. **It is best practice to remember to set DISK_PAUSE_PATH to the docker data directory for watching disk usage and pausing builds if there isn't enough space**
 
 The service file could look as follows: 
 ```
@@ -167,9 +165,11 @@ NSQLOOKUPD_PORT="4151"
 REGISTER_IP="${externally_accessible_ip}"
 LOG_LEVEL="debug"
 PATH_PREFIX=""
+DISK_PAUSE_PATH="/var/lib/docker" # wherever your docker is configured to store its data
+DISK_PAUSE_THRESHOLD="2G"
 ```
 
-### werker health checker 
+### Werker Health Checker 
 
 To prevent builds from being picked up off the queue when there are not adequate services to either build them or report them, the `werker` service has a notion of health checking. By default, it will check on an interval the connection to storage, vault, and consul. If any of these connections are corrupted, the werker will go into a failing state and refuse to pick up new builds. This will be reflected in the werker logs as well as by prometheus metrics: `ocelot_werker_paused{failed_dependency="store|remoteConfig|diskUtility"}`. 
 
