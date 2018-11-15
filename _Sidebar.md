@@ -21,6 +21,7 @@
       * [Server build](https://github.com/shankj3/ocelot/wiki/server#building-ocelot-server-components)
       * [Server deploy](https://github.com/shankj3/ocelot/wiki/server#deploying-an-ocelot-server)
   * [Components](https://github.com/shankj3/ocelot/wiki/components)
+    * [Poller](https://github.com/shankj3/ocelot/wiki/components#poller)
     * [Werker](https://github.com/shankj3/ocelot/wiki/components#werker)
       * [Health Checks](https://github.com/shankj3/ocelot/wiki/components#werker-health-checker)
       * [Deployment](https://github.com/shankj3/ocelot/wiki/components#deployment-configuration)
