@@ -4,6 +4,14 @@ Currently the `hookhandler`, `admin`, and `poller` services can be deployed onto
 
 The `werker` node cannot currently be deployed into kubernetes. It is recommended that it be deployed onto its own VM, especially when using the `docker` builder implementation as docker is greedy and most builds include a docker build within them. More optimizations will follow to make this less of a necessity. 
 
+## admin 
+
+Admin recieves all calls from the ocelot client and ocelot frontend. It is used to create credentials, trigger builds, create webhooks, and view results of builds. Builds and credentials are stored in postgres, and secrets are stored in Vault. 
+
+## hookhandler 
+
+Hookhandler is the service that recieves webhooks from VCS systems like github. Currently it only supports bitbucket and github for webhook reception. The service will parse webhook push and pullrequest events and put them on the build queue. Only pull request events that are create or update will result in a build, not if new comments or descriptions are added. 
+
 ## poller 
 
 The poller service is packaged up in a docker image. It consists of two components in an ubuntu container: a service that is attached to NSQ and listens for `poll_please` events, and a binary that runs on cron jobs to check for changes in repos. 
