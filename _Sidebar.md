@@ -1,4 +1,5 @@
   * [Home](https://github.com/shankj3/ocelot/wiki/Home)
+  * [User Walkthrough](https://github.com/shankj3/ocelot/wiki/user-walkthrough)
   * [Client](https://github.com/shankj3/ocelot/wiki/client)
     * [Installation](https://github.com/shankj3/ocelot/wiki/client#installation)
     * [VCS & Configuration](https://github.com/shankj3/ocelot/wiki/client#initial-configuration)
