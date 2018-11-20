@@ -46,3 +46,8 @@ SELECT * from build_summary where status=2;
 ```
 
 Run the above command then see if the build time is a reasonable number in that it is still building. If not, it means something went wrong. I usually either delete the entry or modify it, which I hate doing. So any ideas on how to fix this are much wanted. 
+
+
+## poller 
+
+poller runs as two components, and the one that's a pain in the ass is the one that runs as a cron job. the reason its annoying is all logs for changecheck are logged as cron logs, and therefore in `/var/spool/mail/root` in the poller container. So when something is wrong with poller, and shit isn't queueing, you have to *go into the container* and cat/tail/grep/wtfEver that file. it's super lame. the changecheck code *could* be run as a component of the normal poller service and therefore be way easier to log, but that would mean adding in all the cron timing logic ourselves, and that wasn't something I was willing to do at the time. it probably could be fine with go channels, blocking and `*time.Ticker`, but I haven't thought it all the way through yet.
