@@ -1,6 +1,6 @@
 # Components 
 
-Currently the `hookhandler`, `admin`, and `poller` services can be deployed onto kubernetes using `helm`. The chart code is located in the repository at `deploy/k8s/helm`.  
+Currently the `hookhandler`, `admin`, and `poller` services can be deployed onto kubernetes using `helm`. The chart code is located in the repository at `deploy/helm/ocelot`, where you will find a README with the configuration documentation.  
 
 The `werker` node cannot currently be deployed into kubernetes. It is recommended that it be deployed onto its own VM, especially when using the `docker` builder implementation as docker is greedy and most builds include a docker build within them. More optimizations will follow to make this less of a necessity. 
 
@@ -39,6 +39,8 @@ The building service can be deployed in different modes:
   - `docker` for building in docker containers
   - `exec` for building on the machine it is deployed 
   - `ssh` for building on a remote machine  
+
+The **docker** deployment can be deployed via ansible using [this role](https://github.com/shankj3/ocelot-werker). 
 
 Regardless of the type, there are multiple configurations that can be made, either with command line flags or environment variables. 
 
