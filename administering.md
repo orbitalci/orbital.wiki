@@ -31,7 +31,7 @@ ci/werker_location/a9f4e279-dee9-408d-a5ff-462a94047cb6/tags:
 
 I grep the logs to see what the werker's most recent uuid is then i delete the rest. or if i'm annoyed by all of it i just wipe it all out and redeploy all the werkers. 
 
-All of this is really just the worst. I have [this issue](https://github.com/shankj3/ocelot/issues/38) regarding it.
+All of this is really just the worst. I have [this issue](https://github.com/level11consulting/ocelot/issues/38) regarding it.
 
 ## l11 specific
 

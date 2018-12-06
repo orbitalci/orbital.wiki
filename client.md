@@ -1,6 +1,6 @@
 # The Cli 
 
-Ocelot utilizes gRPC, so the `ocelot` client is robust. Never fear if you don't care for the command line though, we use `grpc-gateway` to also generate an http server. The swagger json file is [here](https://raw.githubusercontent.com/shankj3/ocelot/master/models/pb/guideocelot.swagger.json).
+Ocelot utilizes gRPC, so the `ocelot` client is robust. Never fear if you don't care for the command line though, we use `grpc-gateway` to also generate an http server. The swagger json file is [here](https://raw.githubusercontent.com/level11consulting/ocelot/master/models/pb/guideocelot.swagger.json).
 
 ## Installation
 
@@ -32,16 +32,16 @@ Then unzip, and move the ocelot binary to `/usr/local/bin`
 If you are on a mac and use `brew`, there is a tap for the ocelot client. 
 
 ```bash
- $ brew tap shankj3/ocelot
- ==> Tapping shankj3/ocelot
- Cloning into '/usr/local/Homebrew/Library/Taps/shankj3/homebrew-ocelot'...
+ $ brew tap level11consulting/ocelot
+ ==> Tapping level11consulting/ocelot
+ Cloning into '/usr/local/Homebrew/Library/Taps/level11consulting/homebrew-ocelot'...
  remote: Counting objects: 4, done.
  remote: Compressing objects: 100% (4/4), done.
  remote: Total 4 (delta 0), reused 2 (delta 0), pack-reused 0
  Unpacking objects: 100% (4/4), done.
  Tapped 1 formula (29 files, 68.8KB)
  $ brew install ocelot
- ==> Installing ocelot from shankj3/ocelot
+ ==> Installing ocelot from level11consulting/ocelot
  ==> Downloading https://s3-us-west-2.amazonaws.com/ocelotty/mac-ocelot-0.4.2.zip
  Already downloaded: /Users/jesseshank/Library/Caches/Homebrew/ocelot-0.4.2.zip
     /usr/local/Cellar/ocelot/0.4.2: 3 files, 26.2MB, built in 1 second
@@ -87,7 +87,7 @@ If there is already an ocelot.yml in your current working directory, the client 
 ```bash
 $ ocelot init
 Successfully rendered an ocelot.yml file in the current directory
-/Users/<user>/go/src/github.com/shankj3/ocelot.yml
+/Users/<user>/go/src/github.com/level11consulting/ocelot.yml
 
 $ cat ocelot.yml
 image:
@@ -106,7 +106,7 @@ stages:
 ```bash
 $ ocelot init --notify --render-tag
 Successfully rendered an ocelot.yml file in the current directory
-/Users/jesseshank/go/src/github.com/shankj3/ocelot.yml
+/Users/jesseshank/go/src/github.com/level11consulting/ocelot.yml
 $ cat ocelot.yml
 machineTag:
 buildTool:
@@ -227,19 +227,19 @@ For example, with a docker repo in a nexus repository with the url `docker-nexus
 $ ocelot creds repo add
 Username:  admin # <- docker login username
 Subtype (nexus|docker|minio):  docker
-Account Name:  shankj3 # <- vcs account name
+Account Name:  level11consulting # <- vcs account name
 Repo Domain for uploading repo artifacts:  docker-nexus.my-org.com
 Password for Repo Integration: #<- e.g. admin123 
 Identifier:  docker-nexus
 ```
-With this credential uploaded, builds with the VCS account `shankj3` will be logged in to the docker repository at `docker-nexus.my-org.com` with username `admin` and password `admin123`.
+With this credential uploaded, builds with the VCS account `level11consulting` will be logged in to the docker repository at `docker-nexus.my-org.com` with username `admin` and password `admin123`.
 
 ### SSH Credentials
 
 You can upload an SSH private key to an account for use in the build. This is different than an SSH Key that is attached to a VCS Account for cloning. This would be for things like scp'ing files to vms, running remote commands as part of a deployment, etc. 
 
 ```bash 
-$ ocelot creds ssh add --identifier SECRET_SSH_KEY --acctname shankj3 --sshfile-loc /Users/user/.ssh/id_rsa
+$ ocelot creds ssh add --identifier SECRET_SSH_KEY --acctname level11consulting --sshfile-loc /Users/user/.ssh/id_rsa
 ```
 
 the useage above, the ssh key will be accessible within the script as ~/.ssh/SECRET_SSH_KEY to use as an identity file.
@@ -249,7 +249,7 @@ the useage above, the ssh key will be accessible within the script as ~/.ssh/SEC
 A kubeconfig can be added to ocelot for deployment as a part of the ocelot.yml file. If a kubeconfig is attached to an account, every build running under that account will have it accessible under the identifier name in the kube directory 
 for example: 
 ```bash
-ocelot creds k8s add -acct shankj3 -kubeconfig=/home/user/kubeconfig.yaml -name cluster_name
+ocelot creds k8s add -acct level11consulting -kubeconfig=/home/user/kubeconfig.yaml -name cluster_name
 ```
 The above upload will have a kubeconfig accessible under `~/.kube/cluster_name` in the container. It can be specified using the `--kubeconfig` parameter with `kubectl`
 
@@ -392,7 +392,7 @@ If you do not pass the positional argument of the file location of `ocelot.yml`,
 In the process of debugging a build, or before you set up tracking, you may wish to trigger a build yourself. To do so, you can use the `ocelot build` command. If you are in the repo directory, the account / last pushed hash can be detected for you. You must denote the branch with the `-branch` flag. 
 ```bash
 $ pwd 
-~/code/shankj3/ocelot
+~/code/level11consulting/ocelot
 $ ocelot build -branch master # will build last commit pushed from this local repository 
 $ ocelot build -branch hummuna -latest # will build the remote HEAD of the branch hummuna using the bitbucket API
 $ ocelot build -branch master -hash ab391mc9z38 # will build with the specified hash 

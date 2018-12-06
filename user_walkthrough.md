@@ -6,14 +6,14 @@ Full Documentation is available on the ocelot wiki, which will describe in dept
 This will be a walkthrough of setting up  your Bitbucket repository for consumption by Ocelot. 
 
 ## 1. Client Download 
-Install the ocelot client using instructions on the [wiki](https://github.com/shankj3/ocelot/wiki/client#installation). 
+Install the ocelot client using instructions on the [wiki](https://github.com/level11consulting/ocelot/wiki/client#installation). 
 
 ## 2. Credentials
 Ocelot integrates with Bitbucket using OAuth2. Therefore, to use it you must generate Bitbucket credentials in your account if you wish to build private repositories.
 
 ### To add a new consumer for an account:
 
-Create consumer using [initial configuration tutorial](https://github.com/shankj3/ocelot/wiki/client#initial-configuration).
+Create consumer using [initial configuration tutorial](https://github.com/level11consulting/ocelot/wiki/client#initial-configuration).
 
 After creating the consumer in Bitbucket, you then use the client to create a credential:  
 
@@ -27,7 +27,7 @@ Secret for OAuth: #<- at this prompt enter the client secret given by bitbucket
 ```
 
 ## 3. Create build configuration file
-How a build is executed in ocelot is driven by a configuration file at the root of the project: ocelot.yml. Detailed documentation on the build file and its fields can be found [here](https://github.com/shankj3/ocelot/wiki/build_configuration). To first create the configuration file, change to the directory of your project in a terminal and run `ocelot init`. This will generate an empty ocelot.yml in your current working directory, with one stage and aempoty fields for you to fill in. If you wish to also generate slack notifications on build status, run `ocelot init --notify`. If you are running builds that cannot be run in a docker container, and thus need to use the `machineTag` field instead of image, the flag `--render-tag` will swap out those fields for you.  
+How a build is executed in ocelot is driven by a configuration file at the root of the project: ocelot.yml. Detailed documentation on the build file and its fields can be found [here](https://github.com/level11consulting/ocelot/wiki/build_configuration). To first create the configuration file, change to the directory of your project in a terminal and run `ocelot init`. This will generate an empty ocelot.yml in your current working directory, with one stage and aempoty fields for you to fill in. If you wish to also generate slack notifications on build status, run `ocelot init --notify`. If you are running builds that cannot be run in a docker container, and thus need to use the `machineTag` field instead of image, the flag `--render-tag` will swap out those fields for you.  
 
 Once your file is generated, fill it in with the shell commands the will comprise your build. 
 
@@ -70,7 +70,7 @@ Next, we actually execute gradle to run tests and build the docker image for the
 ```
 
 Now we should probably put these images somewhere 
-tag & push stage - uses uploaded docker credentials detailed in the [repo docs](https://github.com/shankj3/ocelot/wiki/client#repo-credentials).
+tag & push stage - uses uploaded docker credentials detailed in the [repo docs](https://github.com/level11consulting/ocelot/wiki/client#repo-credentials).
 
 ```yaml
   - name: tag & push
@@ -82,7 +82,7 @@ tag & push stage - uses uploaded docker credentials detailed in the [repo docs](
 ```
 
 Aaaand maybe deploy it to a kubernetes environment if it matches the develop branch. 
-deploy stage - uses [uploaded kubeconf credentials](https://github.com/shankj3/ocelot/wiki/client#kubeconfig).
+deploy stage - uses [uploaded kubeconf credentials](https://github.com/level11consulting/ocelot/wiki/client#kubeconfig).
 
 ```yaml
   - name: deploy
@@ -131,7 +131,7 @@ stages:
 ```
 
 #### Notify
-As it stands, there is an issue with this configuration: if the build fails, you wouldn't know unless you ran some commands to see the status of it. Let's remedy that with a notify section (fields are explained in detail [here](https://github.com/shankj3/ocelot/wiki/client#notify-credentials); this example also assumes the notify credentials have been inserted as described here).   
+As it stands, there is an issue with this configuration: if the build fails, you wouldn't know unless you ran some commands to see the status of it. Let's remedy that with a notify section (fields are explained in detail [here](https://github.com/level11consulting/ocelot/wiki/client#notify-credentials); this example also assumes the notify credentials have been inserted as described here).   
 
 Say we have a channel builds that should recieve all build statuses. We can use the already uploaded slack webhook url with the identifier L11 to set up our notify configuration. 
 
@@ -261,7 +261,7 @@ CLEANUP | 7 actionable tasks: 7 executed
 
 ## 5. Set up tracking
 
-Much more information is available in the [tracking section](https://github.com/shankj3/ocelot/wiki/client#tracking-your-repository).
+Much more information is available in the [tracking section](https://github.com/level11consulting/ocelot/wiki/client#tracking-your-repository).
 
 If the build is to your liking, set up polling for the repository. The below command will set up polling for poc-service to check for changes on master and develop on a 3 minute interval. 
 ```bash
@@ -270,5 +270,5 @@ $ ocelot poll -acct-repo level11consulting/poc-service -branches master,develop 
 ```
 
 ## 6. profit 
-That's pretty much it. Your repository is now tracked by ocelot. There are a lot more commands you can run to interact with the admin server, and they are described in depth in the wiki on the client. You can find it here: [https://github.com/shankj3/ocelot/wiki/client#the-cli](https://github.com/shankj3/ocelot/wiki/client#the-cli).
+That's pretty much it. Your repository is now tracked by ocelot. There are a lot more commands you can run to interact with the admin server, and they are described in depth in the wiki on the client. You can find it here: [https://github.com/level11consulting/ocelot/wiki/client#the-cli](https://github.com/level11consulting/ocelot/wiki/client#the-cli).
 

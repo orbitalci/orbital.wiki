@@ -40,7 +40,7 @@ The building service can be deployed in different modes:
   - `exec` for building on the machine it is deployed 
   - `ssh` for building on a remote machine  
 
-The **docker** deployment can be deployed via ansible using [this role](https://github.com/shankj3/ocelot-werker). 
+The **docker** deployment can be deployed via ansible using [this role](https://github.com/level11consulting/ocelot-werker). 
 
 Regardless of the type, there are multiple configurations that can be made, either with command line flags or environment variables. 
 
@@ -56,7 +56,7 @@ Regardless of the type, there are multiple configurations that can be made, eith
 | `grpc-port`            | GRPC_PORT              | port to set the gRPC server on. the gRPC server in the werker is for killing builds and streaming live logs                                      | 9099      |
 | `name`                 | NAME                   | name to register with in consul                                                                                                                  | hostname  |
 | `healthcheck-interval` | HEALTHCHECK_INTERVAL   | interval in seconds to check for dependent services (consul, db, disk space) to be up                                                            | 60        |
-| `disk-pause-path`      | DISK_PAUSE_PATH        | location of filepath to check for disk usage in healthy maintainer. If this is not set, then disk usage will not be analyzed [see docs](https://github.com/shankj3/ocelot/wiki/components#werker-health-checker)                    | -         |
+| `disk-pause-path`      | DISK_PAUSE_PATH        | location of filepath to check for disk usage in healthy maintainer. If this is not set, then disk usage will not be analyzed [see docs](https://github.com/level11consulting/ocelot/wiki/components#werker-health-checker)                    | -         |
 | `disk-pause-threshold` | DISK_PAUSE_THRESHOLD   | about of free disk that must be availbable, otherwide the werker will stop building                                                              | 1G        |
 
 ---
@@ -94,7 +94,7 @@ if you select `-type=ssh`, then you must configure the connection setting
 
 This implementation will shell out commands to the host machine. Use this when you can't build in a docker container *cough ios*. It will not be as clean as the entire environment will not be destroyed upon completion of the build. 
 
-For builds that will execute on the host that werker is running on, there is only one flag and its complementary environment variable, `-tags` / `TAGS`. When tags are supplied, the werker node will only look for builds that have been queued up under that specific tag. You can see how that plays out in the `ocelot.yml` [here](https://github.com/shankj3/ocelot/wiki/build_configuration#non-docker-builds). 
+For builds that will execute on the host that werker is running on, there is only one flag and its complementary environment variable, `-tags` / `TAGS`. When tags are supplied, the werker node will only look for builds that have been queued up under that specific tag. You can see how that plays out in the `ocelot.yml` [here](https://github.com/level11consulting/ocelot/wiki/build_configuration#non-docker-builds). 
 
 
 If running for *ios*, then you can run it as a LaunchDaemon.  
