@@ -74,7 +74,7 @@ vcs:
     clientSecret: <client secret from bitbucket consumer>
     tokenURL: https://bitbucket.org/site/oauth2/access_token
     acctName: <account name in bitbucket> 
-    type: bitbucket
+    subType: bitbucket
 ```
 Run `ocelot creds vcs add -credfile-loc /path/to/yaml` 
 You can also run `ocelot creds vcs add` from the command line and it will prompt you for these values. 
