@@ -1,5 +1,6 @@
   * [Home](https://github.com/level11consulting/ocelot/wiki/Home)
   * [User Walkthrough](https://github.com/level11consulting/ocelot/wiki/user_walkthrough)
+  * [Developer Walkthrough](https://github.com/level11consulting/ocelot/wiki/developer_walkthrough)
   * [Client](https://github.com/level11consulting/ocelot/wiki/client)
     * [Installation](https://github.com/level11consulting/ocelot/wiki/client#installation)
     * [VCS & Configuration](https://github.com/level11consulting/ocelot/wiki/client#initial-configuration)
